@@ -5,6 +5,8 @@ import (
 	"log"
 	"os"
 	"strings"
+
+	"github.com/alshafii-mobiles/api/app/modules"
 )
 
 var (
@@ -14,6 +16,9 @@ var (
 )
 
 func init() {
+	flag.StringVar(&modules.JsonEncoderPrefix, "json-prefix", "", "outputs json encoder prefix")
+	flag.BoolVar(&modules.JsonEscapeHTML, "json-escape", false, "outputs json escape HTML")
+
 	flag.Parse()
 	var err error
 
