@@ -25,4 +25,8 @@ func main() {
 	if err := models(&sqlite); err != nil {
 		panic(err)
 	}
+
+	if err := specs(&sqlite); err != nil {
+		panic(err)
+	}
 }
