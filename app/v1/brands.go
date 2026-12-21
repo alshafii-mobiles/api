@@ -13,9 +13,9 @@ var (
 	brandsSelectQuery = `
 		SELECT
 			b.slug, b.name,
-			SUM(CASE WHEN m.type = 'phone' THEN 1 ELSE 0 END) AS phones,
-			SUM(CASE WHEN m.type = 'watch' THEN 1 ELSE 0 END) AS watches,
-			SUM(CASE WHEN m.type = 'tablet' THEN 1 ELSE 0 END) AS tablets
+			SUM(CASE WHEN m.type = 'phone' THEN 1 ELSE 0 END) AS phone,
+			SUM(CASE WHEN m.type = 'watch' THEN 1 ELSE 0 END) AS watche,
+			SUM(CASE WHEN m.type = 'tablet' THEN 1 ELSE 0 END) AS tablet
 		FROM brands AS b
 		LEFT JOIN models AS m ON m.brand = b.id
 		GROUP BY b.id, b.slug, b.name
@@ -29,14 +29,14 @@ type BrandResult struct {
 		Name string `json:"name"`
 	} `json:"brand"`
 	Models struct {
-		Phones  int `json:"phones,omitempty"`
-		Watches int `json:"watches,omitempty"`
-		Tablets int `json:"tablets,omitempty"`
+		Phone  int `json:"phone,omitempty"`
+		Watche int `json:"watche,omitempty"`
+		Tablet int `json:"tablet,omitempty"`
 	} `json:"models"`
 	Pages struct {
-		Phones  int `json:"phones,omitempty"`
-		Watches int `json:"watches,omitempty"`
-		Tablets int `json:"tablets,omitempty"`
+		Phone  int `json:"phone,omitempty"`
+		Watche int `json:"watche,omitempty"`
+		Tablet int `json:"tablet,omitempty"`
 	} `json:"pages"`
 }
 
@@ -60,16 +60,16 @@ func brands(db *modules.SQLITE) error {
 		if err := rows.Scan(
 			&b.Brand.Slug,
 			&b.Brand.Name,
-			&b.Models.Phones,
-			&b.Models.Watches,
-			&b.Models.Tablets,
+			&b.Models.Phone,
+			&b.Models.Watche,
+			&b.Models.Tablet,
 		); err != nil {
 			return err
 		}
 
-		b.Pages.Phones = int(math.Ceil(float64(b.Models.Phones) / limit))
-		b.Pages.Watches = int(math.Ceil(float64(b.Models.Watches) / limit))
-		b.Pages.Tablets = int(math.Ceil(float64(b.Models.Tablets) / limit))
+		b.Pages.Phone = int(math.Ceil(float64(b.Models.Phone) / limit))
+		b.Pages.Watche = int(math.Ceil(float64(b.Models.Watche) / limit))
+		b.Pages.Tablet = int(math.Ceil(float64(b.Models.Tablet) / limit))
 
 		brandsList = append(brandsList, b)
 	}
