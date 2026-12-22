@@ -14,7 +14,7 @@ var (
 		SELECT
 			b.slug, b.name,
 			SUM(CASE WHEN m.type = 'phone' THEN 1 ELSE 0 END) AS phone,
-			SUM(CASE WHEN m.type = 'watch' THEN 1 ELSE 0 END) AS watche,
+			SUM(CASE WHEN m.type = 'watch' THEN 1 ELSE 0 END) AS watch,
 			SUM(CASE WHEN m.type = 'tablet' THEN 1 ELSE 0 END) AS tablet
 		FROM brands AS b
 		LEFT JOIN models AS m ON m.brand = b.id
@@ -30,12 +30,12 @@ type BrandResult struct {
 	} `json:"brand"`
 	Models struct {
 		Phone  int `json:"phone,omitempty"`
-		Watche int `json:"watche,omitempty"`
+		Watch  int `json:"watch,omitempty"`
 		Tablet int `json:"tablet,omitempty"`
 	} `json:"models"`
 	Pages struct {
 		Phone  int `json:"phone,omitempty"`
-		Watche int `json:"watche,omitempty"`
+		Watch  int `json:"watch,omitempty"`
 		Tablet int `json:"tablet,omitempty"`
 	} `json:"pages"`
 }
@@ -61,14 +61,14 @@ func brands(db *modules.SQLITE) error {
 			&b.Brand.Slug,
 			&b.Brand.Name,
 			&b.Models.Phone,
-			&b.Models.Watche,
+			&b.Models.Watch,
 			&b.Models.Tablet,
 		); err != nil {
 			return err
 		}
 
 		b.Pages.Phone = int(math.Ceil(float64(b.Models.Phone) / limit))
-		b.Pages.Watche = int(math.Ceil(float64(b.Models.Watche) / limit))
+		b.Pages.Watch = int(math.Ceil(float64(b.Models.Watch) / limit))
 		b.Pages.Tablet = int(math.Ceil(float64(b.Models.Tablet) / limit))
 
 		brandsList = append(brandsList, b)
